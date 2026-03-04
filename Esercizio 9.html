@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esercizio 9</title>
+
+<style>
+
+/* ----- STILE GENERALE ----- */
+body{
+text-align: center;
+font-family: Arial, sans-serif;
+}
+
+/* ----- NUMERI ----- */
+.numero{
+font-size: 20px;
+color: blue;
+margin: 10px;
+}
+
+/* ----- PALLINE ----- */
+.pallina{
+width: 120px;
+height: 120px;
+background-color: grey;
+border-radius: 50%;
+margin: 20px auto;
+transition: background-color 0.3s ease;
+}
+
+</style>
+</head>
+<body>
+
+<h2>ESERCIZIO 1 - 2 numeri e 2 palline</h2>
+
+<button onclick="generaDueNumeri()">Genera Numeri</button>
+
+<div id="numero1" class="numero">----</div>
+<div id="pallina1" class="pallina"></div>
+
+<div id="numero2" class="numero">----</div>
+<div id="pallina2" class="pallina"></div>
+
+
+<hr>
+
+<h2>ESERCIZIO 2 - 3 palline (blu, verde, rosso)</h2>
+
+<button onclick="generaTrePalline()">Genera Numero</button>
+
+<div id="numero3" class="numero">----</div>
+
+<div id="pallinaBlu" class="pallina"></div>
+<div id="pallinaVerde" class="pallina"></div>
+<div id="pallinaRossa" class="pallina"></div>
+
+
+<script>
+
+/* --------------------------
+ESERCIZIO 1
+---------------------------*/
+
+function generaDueNumeri(){
+
+let numero1 = Math.floor(Math.random()*90)+1;
+let numero2 = Math.floor(Math.random()*90)+1;
+
+document.getElementById("numero1").innerHTML = numero1;
+document.getElementById("numero2").innerHTML = numero2;
+
+let pallina1 = document.getElementById("pallina1");
+let pallina2 = document.getElementById("pallina2");
+
+/* Se numero <=45 blu, altrimenti rosso */
+
+if(numero1 <= 45){
+pallina1.style.backgroundColor = "blue";
+}else{
+pallina1.style.backgroundColor = "red";
+}
+
+if(numero2 <= 45){
+pallina2.style.backgroundColor = "blue";
+}else{
+pallina2.style.backgroundColor = "red";
+}
+
+}
+
+
+/* --------------------------
+ESERCIZIO 2
+---------------------------*/
+
+function generaTrePalline(){
+
+let numero = Math.floor(Math.random()*90)+1;
+document.getElementById("numero3").innerHTML = numero;
+
+/* Reset palline */
+let blu = document.getElementById("pallinaBlu");
+let verde = document.getElementById("pallinaVerde");
+let rosso = document.getElementById("pallinaRossa");
+
+blu.style.backgroundColor = "grey";
+verde.style.backgroundColor = "grey";
+rosso.style.backgroundColor = "grey";
+
+/* Condizioni richieste */
+if(numero < 30){
+blu.style.backgroundColor = "blue";
+}
+else if(numero >= 30 && numero <= 60){
+verde.style.backgroundColor = "green";
+}
+else if(numero > 60 && numero <= 90){
+rosso.style.backgroundColor = "red";
+}
+
+}
+
+</script>
+
+</body>
+</html>
